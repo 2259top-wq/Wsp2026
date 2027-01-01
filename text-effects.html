@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>36 種網頁文字特效｜設計武器庫</title><meta name="description" content="36種可互動的網頁文字特效原創示範：翻字、磁吸、圈選、打字、捲動填色等，滑鼠懸停或點擊觸發。">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,"Microsoft JhengHei",sans-serif;margin:0;background:#faf7f0;color:#191919}
+header{padding:28px 24px 8px;max-width:1100px;margin:auto}h1{margin:0;font-size:30px}.sub{color:#666}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;max-width:1100px;margin:auto;padding:20px 24px 40px}
+.cell{background:#fff;border:1px solid #e8e2d4;border-radius:12px;min-height:130px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative;cursor:pointer}
+.no{font-size:11px;color:#aaa}.name{font-size:12px;color:#888}.demo{font-size:26px;font-weight:800;text-align:center;padding:14px 0;letter-spacing:.02em;user-select:none}
+.accent{color:#e4572e}.pill{display:inline-block;background:#e4572e;color:#fff;border-radius:999px;padding:4px 14px;font-size:20px}
+@keyframes roll{to{transform:translateY(-100%)}}@keyframes blink{50%{opacity:0}}@keyframes wave{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.35)}}
+@keyframes slide{to{background-position:200% 0}}@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes shimmer{to{background-position:-200% 0}}@keyframes dots{0%{content:''}33%{content:'.'}66%{content:'..'}100%{content:'...'}}
+.stream{background:linear-gradient(90deg,#191919 40%,#e4572e 50%,#191919 60%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:slide 2s linear infinite}
+.dock span{display:inline-block;transition:transform .2s}.dock span:hover{transform:scale(1.6) translateY(-6px);color:#e4572e}
+.wiggle{text-decoration:wavy underline #e4572e 2px}
+.wheel{height:34px;overflow:hidden}.wheel div{animation:roll 2.4s steps(3) infinite;line-height:34px}
+.under{background:linear-gradient(#e4572e,#e4572e) left bottom/0 3px no-repeat;transition:background-size .4s}.cell:hover .under{background-size:100% 3px}
+.magnetic{transition:transform .15s}
+.mask{background:linear-gradient(90deg,#191919 50%,transparent 50%);background-size:200% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position .6s}.cell:hover .mask{background-position:0 0}
+.tabslide{display:inline-flex;background:#eee;border-radius:999px;padding:3px;font-size:16px}.tabslide b{background:#191919;color:#fff;border-radius:999px;padding:3px 12px;transition:transform .3s}
+.widthwave span{display:inline-block;animation:wave 1.6s ease-in-out infinite}.widthwave span:nth-child(2){animation-delay:.15s}.widthwave span:nth-child(3){animation-delay:.3s}.widthwave span:nth-child(4){animation-delay:.45s}
+.circle{position:relative;display:inline-block;padding:2px 10px}.circle svg{position:absolute;inset:-6px -4px;width:calc(100% + 8px);height:calc(100% + 12px);overflow:visible}.circle ellipse{fill:none;stroke:#e4572e;stroke-width:2.5;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset .7s}.cell:hover ellipse{stroke-dashoffset:0}
+.repel span{display:inline-block;transition:transform .25s}
+.soft{background:linear-gradient(90deg,#191919,#e4572e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:blur(3px);transition:filter .5s}.cell:hover .soft{filter:blur(0)}
+.box{border:2px solid #191919;border-radius:8px;display:inline-block;padding:2px 10px;transition:all .4s}.cell:hover .box{letter-spacing:.25em}
+.brackets::before{content:'[';color:#e4572e}.brackets::after{content:']';color:#e4572e}
+.slices{background:repeating-linear-gradient(0deg,#191919 0 6px,#e4572e 6px 7px);-webkit-background-clip:text;background-clip:text;color:transparent}
+.resize{border:1.5px dashed #e4572e;display:inline-block;padding:2px 8px;transition:transform .4s}.cell:hover .resize{transform:scale(1.25)}
+.typing::after{content:'';animation:dots 1.2s steps(1) infinite;color:#e4572e}
+.compare{position:relative;display:inline-block;color:#bbb}.compare i{position:absolute;left:0;top:0;width:50%;overflow:hidden;color:#191919;font-style:normal;white-space:nowrap;transition:width .5s}.cell:hover .compare i{width:100%}
+.focus{filter:blur(4px);transition:filter .4s}.cell:hover .focus{filter:blur(0)}
+.find{background:linear-gradient(transparent 55%,#ffd166 55%);padding:0 4px}
+.path{transform:rotate(-6deg) translateY(4px);display:inline-block;transition:transform .5s}.cell:hover .path{transform:rotate(0)}
+.strike{text-decoration:line-through #e4572e 3px;color:#999;font-size:18px}
+.hoverfill{border:2px solid #191919;border-radius:999px;display:inline-block;padding:3px 16px;background:linear-gradient(#191919,#191919) left/0 100% no-repeat;transition:all .45s}.cell:hover .hoverfill{background-size:100% 100%;color:#fff}
+.voice span{display:inline-block;animation:wave 1s ease-in-out infinite}
+.openup{letter-spacing:-.3em;opacity:.4;transition:all .6s}.cell:hover .openup{letter-spacing:.15em;opacity:1}
+.lean{display:inline-block;transform:skewX(0);transition:transform .4s}.cell:hover .lean{transform:skewX(-14deg)}
+.skeleton{color:transparent;background:linear-gradient(90deg,#ddd 25%,#f3f3f3 50%,#ddd 75%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:shimmer 1.6s linear infinite}
+.ripple{position:relative}.ripple::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #e4572e;opacity:0}.cell:hover .ripple::after{animation:pop .7s}
+.expand{letter-spacing:0;transition:letter-spacing .5s}.cell:hover .expand{letter-spacing:.45em}
+.repeat{line-height:.95;color:#e4572e;opacity:.85;font-size:20px}
+.scrollfill{background:linear-gradient(90deg,#191919 var(--p,30%),#ccc var(--p,30%));-webkit-background-clip:text;background-clip:text;color:transparent}
+.trail{position:absolute;width:8px;height:8px;border-radius:50%;background:#e4572e;pointer-events:none;animation:pop .6s forwards}
+footer{max-width:1100px;margin:auto;padding:0 24px 40px;color:#888;font-size:14px}
+</style></head><body>
+<header><h1>36 種網頁文字特效</h1><p class="sub">每格滑鼠懸停、點擊或捲動觸發。原創實作，功能概念參考公開設計趨勢，程式碼與版面皆為本站原創。</p><p><a href="index.html">← 回設計武器庫</a></p></header>
+<div class="grid" id="grid"></div>
+<footer>設計武器庫 · 文字特效示範頁 · 手機可點擊觸發</footer>
+<script>
+const fx=[
+['Roll Over 翻字','<span class="wheel"><div>DESIGN<br>BUILD<br>SHIP<br>DESIGN</div></span>'],
+['AI Stream 流光','<span class="stream">DESIGN</span>'],
+['Dock 放大','<span class="dock"><span>D</span><span>E</span><span>S</span><span>I</span><span>G</span><span>N</span></span>'],
+['Autocorrect 波浪線','<span class="wiggle">DESGIN</span>'],
+['Word Wheel 詞輪','<span class="wheel"><div>BUILD<br>TEST<br>SHIP<br>BUILD</div></span>'],
+['To Tag 標籤','<span class="pill">DESIGN ×</span>'],
+['Underline 底線','<span class="under">DESIGN</span>'],
+['Magnetic 磁吸','<span class="magnetic" data-mag>DESIGN</span>'],
+['Unmask 揭幕','<span class="mask">DESIGN</span>'],
+['Tab Slide 切換','<span class="tabslide"><b>ON</b><span style="padding:3px 12px">OFF</span></span>'],
+['Width Wave 寬度波','<span class="widthwave"><span>D</span><span>E</span><span>S</span><span>I</span><span>G</span><span>N</span></span>'],
+['Circle It 圈選','<span class="circle">DESIGN<svg viewBox="0 0 120 44" preserveAspectRatio="none"><ellipse cx="60" cy="22" rx="56" ry="18"/></svg></span>'],
+['Repel 排斥','<span class="repel" data-repel><span>D</span><span>E</span><span>S</span><span>I</span><span>G</span><span>N</span></span>'],
+['Soft Reveal 柔焦','<span class="soft">DESIGN</span>'],
+['Reflow 重排','<span class="box">TEXT FITS</span>'],
+['Brackets 括號','<span class="brackets">DESIGN</span>'],
+['Copied 已複製','<span class="pill" data-copy>點我複製</span>'],
+['Slices 切片','<span class="slices">DESIGN</span>'],
+['Case Shift 大小寫','<span data-case>design</span>'],
+['Resize 縮放框','<span class="resize">DESIGN</span>'],
+['Typing Dots 打字','<span class="typing">DESIGN</span>'],
+['Compare 對比','<span class="compare">DESIGN<i>DESIGN</i></span>'],
+['Focus 對焦','<span class="focus">READ THIS</span>'],
+['Cursor Trail 游標尾跡','<span data-trail>移動滑鼠</span>'],
+['Find 螢光標記','<span>DE<span class="find">SIGN</span></span>'],
+['On a Path 路徑','<span class="path">DESIGN</span>'],
+['Edits 修訂','<span><span class="strike">GOOD</span><br>GREAT</span>'],
+['Hover Fill 懸停填滿','<span class="hoverfill">DESIGN</span>'],
+['Voice 聲波','<span class="voice"><span>D</span><span>E</span><span>S</span><span>I</span><span>G</span><span>N</span></span>'],
+['Open Up 展開','<span class="openup">DESIGN</span>'],
+['Lean 傾斜','<span class="lean">DESIGN</span>'],
+['Skeleton 骨架屏','<span class="skeleton">DESIGN</span>'],
+['Ripple 波紋','<span class="ripple">DESIGN</span>'],
+['Expand 字距擴展','<span class="expand">DSGN</span>'],
+['Repeat 重複','<span class="repeat">DESIGN<br>DESIGN<br>DESIGN</span>'],
+['Scroll Fill 捲動填色','<span class="scrollfill" data-scroll>KEEP SCROLLING</span>']];
+grid.innerHTML=fx.map((f,i)=>`<div class="cell"><span class="no">${String(i+1).padStart(2,'0')}</span><div class="demo">${f[1]}</div><span class="name">${f[0]}</span></div>`).join('');
+document.querySelectorAll('[data-mag]').forEach(el=>{el.closest('.cell').addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.25}px)`});el.closest('.cell').addEventListener('mouseleave',()=>el.style.transform='')});
+document.querySelectorAll('[data-repel]').forEach(el=>{el.closest('.cell').addEventListener('mousemove',e=>{el.querySelectorAll('span').forEach(s=>{const r=s.getBoundingClientRect(),dx=r.left+r.width/2-e.clientX;s.style.transform=`translateX(${Math.max(-14,Math.min(14,dx*.3))}px)`})})});
+document.querySelector('[data-copy]').addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText('DESIGN');this.textContent='COPIED ✓';setTimeout(()=>this.textContent='點我複製',1400)});
+document.querySelector('[data-case]').closest('.cell').addEventListener('click',function(){const s=this.querySelector('[data-case]');s.textContent=s.textContent==='design'?'DESIGN':'design'});
+document.querySelector('[data-trail]').closest('.cell').addEventListener('mousemove',function(e){const r=this.getBoundingClientRect(),d=document.createElement('div');d.className='trail';d.style.left=(e.clientX-r.left-4)+'px';d.style.top=(e.clientY-r.top-4)+'px';this.appendChild(d);setTimeout(()=>d.remove(),600)});
+addEventListener('scroll',()=>{const el=document.querySelector('[data-scroll]'),r=el.getBoundingClientRect(),p=Math.max(0,Math.min(100,(innerHeight-r.top)/innerHeight*130));el.style.setProperty('--p',p+'%')},{passive:true});
+</script></body></html>

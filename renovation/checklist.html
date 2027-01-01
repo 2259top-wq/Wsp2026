@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>驗收清單｜室內裝修全教學</title><meta name="description" content="23項裝修驗收清單可勾選，進度自動計算，缺失改善複驗才付尾款。">
+<meta property="og:title" content="驗收清單｜室內裝修全教學"><meta property="og:description" content="23項裝修驗收清單可勾選，進度自動計算，缺失改善複驗才付尾款。">
+<meta property="og:image" content="https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg?auto=compress&cs=tinysrgb&w=1600"><link rel="canonical" href="https://wsp2026.raydesign.workers.dev/renovation/checklist.html">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><div class="top-in"><a class="logo" href="index.html"><b>裝</b>室內裝修全教學</a><nav><a href="index.html" class="">27步總覽</a><a href="phases.html" class="">五階段詳解</a><a href="trades.html" class="">工種大全</a><a href="budget.html" class="">預算估算</a><a href="checklist.html" class="on">驗收清單</a><a href="traps.html" class="">糾紛陷阱</a><a href="faq.html" class="">常見問題</a></nav></div></header>
+<div class="marquee"><span>保護拆除・水電先行・防水試水・木作油漆・系統廚具・地板玻璃・細清驗收・尾款把關・保護拆除・水電先行・防水試水・木作油漆・系統廚具・地板玻璃・細清驗收・尾款把關・</span></div>
+<main class="wrap">
+<h1 style="margin-top:40px">驗收清單</h1><p class="lead">逐項勾選，進度自動算。缺失拍照列清單，改善複驗通過才付尾款。</p>
+<div class="result" id="prog">完成 0 / 23（0%）</div>
+<div class="check"><label><input type="checkbox" onchange="upd(this)">保護工程完整，管委會許可核准</label><label><input type="checkbox" onchange="upd(this)">拆除範圍正確，結構牆未動</label><label><input type="checkbox" onchange="upd(this)">放樣屋主簽認</label><label><input type="checkbox" onchange="upd(this)">鋁窗填縫防水，開關滑順</label><label><input type="checkbox" onchange="upd(this)">水電試壓無滲漏，管線圖交付</label><label><input type="checkbox" onchange="upd(this)">冷氣排水順暢，抽真空確實</label><label><input type="checkbox" onchange="upd(this)">防水試水48小時通過</label><label><input type="checkbox" onchange="upd(this)">磁磚平整無空心，洩水順</label><label><input type="checkbox" onchange="upd(this)">隔間補強到位，隔音確實</label><label><input type="checkbox" onchange="upd(this)">木作板材等級與合約一致</label><label><input type="checkbox" onchange="upd(this)">消防灑水頭未遮蔽</label><label><input type="checkbox" onchange="upd(this)">油漆平整無色差</label><label><input type="checkbox" onchange="upd(this)">系統櫃門片對齊五金順</label><label><input type="checkbox" onchange="upd(this)">廚具排風有力，檯面平整</label><label><input type="checkbox" onchange="upd(this)">地板平整無異音</label><label><input type="checkbox" onchange="upd(this)">玻璃強化防爆，防水確實</label><label><input type="checkbox" onchange="upd(this)">衛浴排水順，馬桶無滲漏</label><label><input type="checkbox" onchange="upd(this)">燈具色溫統一，迴路標示</label><label><input type="checkbox" onchange="upd(this)">細清完成無殘膠</label><label><input type="checkbox" onchange="upd(this)">窗簾開合順，遮光足</label><label><input type="checkbox" onchange="upd(this)">家具家電功能正常</label><label><input type="checkbox" onchange="upd(this)">缺失清單改善複驗通過</label><label><input type="checkbox" onchange="upd(this)">保固書、色卡、備品交付</label></div>
+<p><button class="btn alt" onclick="window.print()">列印清單</button></p>
+<script>function upd(el){el.parentElement.classList.toggle('done',el.checked);let all=document.querySelectorAll('.check input'),done=[...all].filter(x=>x.checked).length;
+document.getElementById('prog').innerHTML='完成 '+done+' / '+all.length+'（'+Math.round(done/all.length*100)+'%）'+(done==all.length?'｜全數通過，可以付尾款':'');}</script></main>
+<footer>室內裝修全教學｜原創教學內容，費用為台灣市場參考區間，實際依屋況材料地區報價為準<br>照片為圖庫示意（Pexels），非實際案場；施工請找合法登記業者並簽訂書面合約</footer>
+<script src="app.js"></script></body></html>

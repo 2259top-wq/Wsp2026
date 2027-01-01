@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>預算估算器｜室內裝修全教學</title><meta name="description" content="輸入坪數與裝修等級，估算裝修總預算與各工種分配，市場參考區間。">
+<meta property="og:title" content="預算估算器｜室內裝修全教學"><meta property="og:description" content="輸入坪數與裝修等級，估算裝修總預算與各工種分配，市場參考區間。">
+<meta property="og:image" content="https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg?auto=compress&cs=tinysrgb&w=1600"><link rel="canonical" href="https://wsp2026.raydesign.workers.dev/renovation/budget.html">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><div class="top-in"><a class="logo" href="index.html"><b>裝</b>室內裝修全教學</a><nav><a href="index.html" class="">27步總覽</a><a href="phases.html" class="">五階段詳解</a><a href="trades.html" class="">工種大全</a><a href="budget.html" class="on">預算估算</a><a href="checklist.html" class="">驗收清單</a><a href="traps.html" class="">糾紛陷阱</a><a href="faq.html" class="">常見問題</a></nav></div></header>
+<div class="marquee"><span>保護拆除・水電先行・防水試水・木作油漆・系統廚具・地板玻璃・細清驗收・尾款把關・保護拆除・水電先行・防水試水・木作油漆・系統廚具・地板玻璃・細清驗收・尾款把關・</span></div>
+<main class="wrap">
+<h1 style="margin-top:40px">預算估算器</h1><p class="lead">先抓總預算再談設計。輸入坪數、屋況、等級，估算總價與分配比例。</p>
+<div class="grid"><div class="card">
+<label>室內坪數</label><input id="ping" type="number" value="30" min="5" max="200">
+<label>屋況</label><select id="age"><option value="1">新成屋（5年內）</option><option value="1.15" selected>中古屋（5–20年）</option><option value="1.3">老屋（20年以上，水電全換）</option></select>
+<label>裝修等級</label><select id="lv"><option value="30000">簡單翻新（油漆地板廚衛）約3萬/坪</option><option value="65000" selected>中等全室裝修 約6.5萬/坪</option><option value="110000">高規格設計木作 約11萬/坪</option></select>
+<label>廚房衛浴數量（套）</label><input id="bath" type="number" value="2" min="1" max="5">
+<p style="margin-top:18px"><button class="btn" onclick="calc()">估算預算</button></p></div>
+<div><div class="result" id="res">按估算看結果</div>
+<div class="note">估算為市場參考，含工料不含家具家電。老屋另預留 10–15% 不可預見費用。正式預算以逐項報價單為準。</div></div></div>
+<h2>預算分配概念</h2><div class="tblwrap"><table><tr><th>項目</th><th>約佔總預算</th><th>說明</th></tr>
+<tr><td>保護拆除清運</td><td>5%</td><td>老屋拆除量大比例更高</td></tr>
+<tr><td>水電空調</td><td>15%</td><td>老屋全換管線比例上升</td></tr>
+<tr><td>泥作防水磁磚</td><td>15%</td><td>廚衛數量影響大</td></tr>
+<tr><td>木作系統櫃</td><td>30%</td><td>預算大戶，櫃量決定</td></tr>
+<tr><td>油漆地板壁紙</td><td>12%</td><td>材料等級價差大</td></tr>
+<tr><td>廚具衛浴設備</td><td>15%</td><td>品牌等級影響</td></tr>
+<tr><td>清潔驗收雜支</td><td>8%</td><td>含不可預見預留</td></tr></table></div>
+<script>
+function calc(){let p=+document.getElementById('ping').value||30,a=+document.getElementById('age').value,l=+document.getElementById('lv').value,b=+document.getElementById('bath').value||2;
+let total=p*l*a+(b-1)*180000;let lo=Math.round(total*0.9/10000),hi=Math.round(total*1.15/10000);
+document.getElementById('res').innerHTML='估算總預算約<br><b>NT$ '+lo+'–'+hi+' 萬</b><br>'+p+' 坪｜每坪約 NT$ '+Math.round(total/p/10000*10)/10+' 萬<br>木作櫃體約 '+(Math.round(total*0.3/10000))+' 萬｜水電約 '+(Math.round(total*0.15/10000))+' 萬｜泥作約 '+(Math.round(total*0.15/10000))+' 萬';}
+calc();
+</script></main>
+<footer>室內裝修全教學｜原創教學內容，費用為台灣市場參考區間，實際依屋況材料地區報價為準<br>照片為圖庫示意（Pexels），非實際案場；施工請找合法登記業者並簽訂書面合約</footer>
+<script src="app.js"></script></body></html>

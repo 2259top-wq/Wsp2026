@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 設計工具｜設計武器庫</title><meta name="description" content="Taste Skill、Emil Kowalski skills、Impeccable、Playwright、Figma MCP：星星、授權、用途與怎麼用，讓 AI 做的網站看不出 AI 味。">
+<style>:root{--bg:#fafaf7;--surface:#fff;--text:#1a1d21;--dim:#5f666e;--border:#e3e1d8;--accent:#0f766e;--rust:#c2410c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:1152px;margin:0 auto;padding:0 16px}header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);z-index:10}
+.logo{display:flex;gap:8px;align-items:center;padding:14px 0;font-weight:800;color:inherit;text-decoration:none}.logo i{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--accent);color:#fff;font-style:normal}
+.hero{padding:56px 0 28px}.hero h1{font-size:clamp(32px,6vw,56px);margin:0 0 12px;letter-spacing:-.02em}.hero p{color:var(--dim);font-size:18px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;padding:24px 0 56px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px;opacity:0;transform:translateY(24px);animation:rise .7s ease forwards;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(15,118,110,.14)}
+@keyframes rise{to{opacity:1;transform:none}}
+.tag{display:inline-block;background:#e6f4f1;color:var(--accent);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+.card h2{margin:12px 0 6px;font-size:24px}.meta{color:var(--rust);font-weight:700}.card p{color:var(--dim)}
+code{background:#f1f0ea;border-radius:6px;padding:2px 7px;font-size:14px;word-break:break-all}
+.btn{display:inline-block;margin-top:14px;background:var(--accent);color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:700}
+.note{border-top:2px solid var(--accent);padding:18px 0 48px;color:var(--dim)}
+@media(prefers-reduced-motion:reduce){.card{animation:none;opacity:1;transform:none}}</style></head>
+<body><header><div class="wrap"><a class="logo" href="./"><i>設</i><span>設計武器庫</span></a></div></header>
+<main class="wrap"><section class="hero"><h1>AI 設計工具</h1><p>網站一看就是 AI 做的，問題不在模型，在沒給它品味、準則和自檢。這一區收五套開源工具：設計參考、動畫準則、AI 味驗收、自動截圖、設計稿串接。星星與授權為 2027-01-01 查證。</p></section>
+<div class="grid">
+<article class="card" style="animation-delay:.05s"><span class="tag">設計參考</span><h2>Taste Skill</h2><div class="meta">★ 136,078 · MIT</div><p>給 AI 設計品味的 skill 包：先看真正好看的網站當參考，挑版面、寫文案，再開瀏覽器自檢，避免每次都做出同一個 AI 版型。值得移植的是瀏覽器自檢迴圈。</p><p>怎麼用：<code>npx skills add Leonxlnx/taste-skill</code></p><a class="btn" href="https://github.com/Leonxlnx/taste-skill" target="_blank" rel="noopener">GitHub</a></article>
+<article class="card" style="animation-delay:.15s"><span class="tag">動畫準則</span><h2>Emil Kowalski skills</h2><div class="meta">★ 69,785 · MIT</div><p>前 Vercel／Linear 設計工程師的 17 個準則：動畫該多快、緩動怎麼選、手勢與編排怎麼做。動畫加量但不亂動，這包密度最高，優先讀。</p><p>怎麼用：<code>npx skills@latest add emilkowalski/skills</code></p><a class="btn" href="https://github.com/emilkowalski/skills" target="_blank" rel="noopener">GitHub</a></article>
+<article class="card" style="animation-delay:.25s"><span class="tag">AI 味驗收</span><h2>Impeccable</h2><div class="meta">★ 134,850 · Apache-2.0</div><p>63 條規則抓 AI slop：紫藍漸層、卡片套卡片、一看就假的版面。critique 評分、audit 查無障礙與效能，把人工驗收變自動驗收，可改台灣版清單。</p><p>怎麼用：<code>npx impeccable install</code></p><a class="btn" href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener">GitHub</a></article>
+<article class="card" style="animation-delay:.35s"><span class="tag">自動截圖驗收</span><h2>Playwright</h2><div class="meta">★ 104,089 · Apache-2.0</div><p>瀏覽器自動化框架：AI 自己開瀏覽器截圖，看版面歪沒歪、按鈕能不能按，改到精緻才交付。做站自動驗收的底層工具。</p><p>怎麼用：<code>npm i -D @playwright/test</code></p><a class="btn" href="https://github.com/microsoft/playwright" target="_blank" rel="noopener">GitHub</a></article>
+<article class="card" style="animation-delay:.45s"><span class="tag">設計稿串接 · 暫緩</span><h2>Figma MCP</h2><div class="meta">★ 16,522 · MIT（社群版）</div><p>讓 AI 直接讀 Figma 設計稿還原成網站。前提是先在 Figma 排好稿，官方免費額度每月僅 6 次；有客戶給 Figma 稿再啟用社群版 Framelink。</p><p>怎麼用：<code>GLips/Figma-Context-MCP</code>＋Figma API token</p><a class="btn" href="https://github.com/GLips/Figma-Context-MCP" target="_blank" rel="noopener">GitHub</a></article>
+</div>
+<p class="note">使用順序建議：先用武器庫挑品牌與主題定骨架，再用 Emil 準則定動畫，Impeccable 驗收去 AI 味，Playwright 截圖自檢，最後才交付。工具介紹為原創整理，連結指向各專案官方 repo，授權以各 repo 為準。</p>
+</main></body></html>
